@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gatito Final con Maullido! 🔊</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #FF0099;
+            min-height: 100vh;
+            overflow: hidden; 
+            cursor: pointer; 
+        }
+        
+        /* Estilo para el gatito que aparecerá */
+        .gatito-saltarin {
+            position: absolute; 
+            width: 200px; 
+            height: auto;
+            pointer-events: none; 
+            user-select: none; 
+            animation: brinco 0.5s ease-out; 
+        }
+        
+        @keyframes brinco {
+            0% { transform: scale(0.1); opacity: 0; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // 🚨 PISTAS MÁGICAS: TUS NOMBRES DE ARCHIVO 🚨
+        const RUTA_IMAGEN_GATO = 'gatico.png'; 
+        const RUTA_SONIDO_MAULLIDO = 'miaugatico.mp3'; 
+
+        function crearGatoYMaullar(event) {
+            
+            // --- 1. HACER APARECER EL GATITO (IMAGEN) ---
+            const nuevoGato = document.createElement('img'); 
+            nuevoGato.src = RUTA_IMAGEN_GATO; 
+            
+            // Detector de error para la imagen
+            nuevoGato.onerror = () => {
+                alert(`¡Error! El archivo de imagen "${RUTA_IMAGEN_GATO}" NO se encuentra. Verifica el nombre exacto.`);
+            };
+
+            nuevoGato.classList.add('gatito-saltarin');
+            
+            const tamanoGato = 40; 
+            nuevoGato.style.left = `${event.clientX - tamanoGato}px`;
+            nuevoGato.style.top = `${event.clientY - tamanoGato}px`;
+            
+            document.body.appendChild(nuevoGato);
+
+            // --- 2. HACER EL SONIDO DE MAULLIDO (AUDIO) ---
+            const maullido = new Audio(RUTA_SONIDO_MAULLIDO); 
+            
+            // Detector de error para el audio
+            maullido.onerror = () => {
+                alert(`¡Error! El archivo de audio "${RUTA_SONIDO_MAULLIDO}" NO se encuentra. Verifica el nombre exacto y que sea un archivo MP3.`);
+            };
+
+            maullido.play();
+            
+            // --- 3. LIMPIAR EL LIENZO ---
+            // Borra la imagen después de 1 segundo
+            setTimeout(() => {
+                nuevoGato.remove();
+            }, 1000); 
+            
+            // Borra el altavoz invisible después de que termina el maullido
+            maullido.onended = () => {
+                maullido.remove();
+            };
+        }
+
+        // El hechizo final: Ejecuta la función al hacer clic en cualquier parte del cuerpo
+        document.body.addEventListener('click', crearGatoYMaullar);
+
+    </script>
+</body>
+</html>
